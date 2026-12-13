@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Habitab - Auto Group Tabs & Organize Tabs with AI Tab Groups",
+  "name": "Habitab - Merge Windows & Group Tabs",
   "short_name": "Habitab",
   "version": "1.2",
-  "description": "Merge all windows and auto group tabs into tab groups by domain or topic. Optional on-device Gemini Nano AI. Alt+Shift+G.",
+  "description": "Every tab in its habitat. One click merges all windows and groups tabs by site. Optional on-device AI topic labels.",
   "permissions": [
     "tabs",
     "tabGroups",
@@ -15,7 +15,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Group tabs by domain",
+    "default_title": "Merge windows and group tabs",
     "default_icon": {
       "16": "icons/16.png",
       "48": "icons/48.png",
@@ -36,7 +36,7 @@
       "suggested_key": {
         "default": "Alt+Shift+G"
       },
-      "description": "Group tabs by domain"
+      "description": "Merge windows and group tabs"
     }
   }
 }

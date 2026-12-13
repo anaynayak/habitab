@@ -1,9 +1,11 @@
 # Habitab
 
-One click (or Alt+Shift+G): merge windows and group tabs by domain, sorted alphabetically.
-Right-click the toolbar icon -> "Ungroup all tabs in this window". Options: merge windows, close
-duplicates (off by default), minimum group size, Misc group, topic clustering, on-device Gemini
-Nano labels, colours, collapse, ignored domains.
+Every tab in its habitat. One click (or Alt+Shift+G): merge all windows and group tabs by site,
+sorted alphabetically. Website: https://anaynayak.github.io/habitab/
+
+Right-click the toolbar icon -> "Ungroup all tabs in this window". Options: merge windows,
+subdomains together, minimum group size, Misc group, topic groups, AI topic labels (on-device,
+Chrome's built-in Gemini Nano), colours, collapse, close duplicates (off by default), ignored sites.
 
 Permissions: `tabs` (read URLs and titles to group tabs), `tabGroups`, `storage` (options),
 `contextMenus` (ungroup item), `offscreen` (runs Gemini Nano, which is unavailable in service
