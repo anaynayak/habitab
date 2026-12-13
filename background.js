@@ -100,7 +100,7 @@ async function groupTabs(active) {
     const groupId = await chrome.tabs.group({ tabIds, createProperties: { windowId: win.id } });
     await chrome.tabGroups.update(groupId, {
       title,
-      collapsed: s.collapse,
+      collapsed: s.collapse && !tabIds.includes(active.id), // keep the clicked tab's group open
       ...(s.colorize && { color: colorFor(title) }),
     });
   };
