@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
+  <!-- Hand-tuned 16px version of icon.svg: pixel-aligned roof, body and two tabs. -->
+  <path d="M8 1 L15 7 H1 Z" fill="#1a73e8" shape-rendering="geometricPrecision"/>
+  <rect x="2" y="7" width="12" height="8" fill="#1a73e8"/>
+  <rect x="4" y="9" width="3" height="6" fill="#fff"/>
+  <rect x="9" y="9" width="3" height="6" fill="#fdd663"/>
+</svg>
