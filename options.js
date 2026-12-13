@@ -1,17 +1,16 @@
 const els = [...document.querySelectorAll('input[id], select[id], textarea[id]')];
 
-// Sub-rows are disabled while their parent toggle is off.
+// Rows that depend on another toggle are hidden while it is off.
 const syncSubs = () => document.querySelectorAll('[data-needs]').forEach((r) => {
-  const off = !document.getElementById(r.dataset.needs).checked;
-  r.classList.toggle('off', off);
-  r.querySelector('input, select').disabled = off;
+  r.hidden = !document.getElementById(r.dataset.needs).checked;
 });
 
 const NANO_STATE = { available: 'Model ready.', downloadable: 'Model not downloaded yet.', downloading: 'Model is downloading.', unavailable: 'This device or Chrome cannot run on-device AI.' };
 let nanoUnavailable = false;
+// Devices that cannot run the model never see the option.
 const syncNano = () => {
-  nanoRow.hidden = !nano.checked && !nanoUnavailable;
-  nanoHelp.hidden = nanoUnavailable;
+  nanoToggle.hidden = nanoUnavailable;
+  nanoRow.hidden = nanoUnavailable || !nano.checked;
 };
 (typeof LanguageModel === 'undefined' ? Promise.resolve('unavailable') : LanguageModel.availability(LANG))
   .then((a) => {

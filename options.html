@@ -11,8 +11,8 @@
   footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
   footer p { margin: 4px 0; }
   footer a { color: var(--accent); }
-  .row.off { opacity: .45; cursor: default; }
-  .row.off input { cursor: default; }
+  .muted { color: var(--muted); font-size: 12px; }
+  summary { margin: 18px 0 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
   button, select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
   button { white-space: nowrap; flex: none; cursor: pointer; }
   h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 18px 0 4px; }
@@ -39,30 +39,35 @@
 <p class="tag">Every tab in its habitat.</p>
 <span id="status">Saved</span>
 <p class="how">Click the toolbar icon or press Alt+Shift+G (Option+Shift+G on Mac): all windows merge into one and tabs are grouped by site.</p>
+<p class="how muted">Pinned tabs, incognito windows and ignored sites are left alone. To undo, right-click the Habitab icon -> "Ungroup all tabs in this window".</p>
 
-<h2>Grouping</h2>
-<label class="row"><span>Merge all windows into the current one</span><input type="checkbox" id="mergeWindows"></label>
-<label class="row"><span>Group subdomains together<small>mail.google.com and docs.google.com become google.com.</small></span><input type="checkbox" id="mainDomain"></label>
-<label class="row"><span>Colour groups by site</span><input type="checkbox" id="colorize"></label>
-<label class="row"><span>Collapse groups after grouping<small>The group you clicked from stays open.</small></span><input type="checkbox" id="collapse"></label>
-<label class="row sub" data-needs="collapse"><span>Opening a group collapses the others</span><input type="checkbox" id="accordion"></label>
+<h2>When you click Habitab</h2>
+<label class="row"><span>Merge all windows into one</span><input type="checkbox" id="mergeWindows"></label>
+<label class="row"><span>Combine parts of the same site<small>Gmail and Google Docs go in one google.com group.</small></span><input type="checkbox" id="mainDomain"></label>
+<label class="row"><span>Fold groups up after sorting<small>The group with your current tab stays open.</small></span><input type="checkbox" id="collapse"></label>
+<label class="row sub" data-needs="collapse"><span>Keep only one group open<small>Switching to a tab folds up the other groups.</small></span><input type="checkbox" id="accordion"></label>
 
-<h2>Leftover tabs</h2>
-<label class="row"><span>Give a site its own group from <input type="number" id="minTabs" min="2" max="20"> tabs</span></label>
-<label class="row"><span>Put the rest in one group</span><input type="checkbox" id="useMisc"></label>
-<label class="row sub" data-needs="useMisc"><span>Group name</span><input id="miscName" maxlength="30"></label>
-<label class="row"><span>Topic groups (title and URL words)<small>Groups tabs from different sites that share words.</small></span><input type="checkbox" id="cluster"></label>
-<label class="row sub" data-needs="cluster"><span>Strictness</span><select id="clusterThreshold"><option value="0.15">Loose</option><option value="0.25">Balanced</option><option value="0.4">Strict</option></select></label>
-<label class="row"><span>AI topic labels (on-device)<small>Uses Chrome's built-in AI (Gemini Nano); nothing leaves your computer. Runs before topic groups.</small></span><input type="checkbox" id="nano"></label>
-<div class="row sub" id="nanoRow" hidden><span><small id="nanoMsg">Checking...</small><small id="nanoHelp">One-time model download; needs about 22 GB free disk. Labels up to 60 leftover tabs.</small></span><button type="button" id="nanoPrep">Prepare model</button></div>
+<h2>Sites with few tabs</h2>
+<label class="row"><span>A site needs <input type="number" id="minTabs" min="2" max="20"> or more tabs for its own group</span></label>
+<label class="row"><span>Put other tabs in one group<small>Tabs from sites with fewer tabs. A single leftover tab stays ungrouped.</small></span><input type="checkbox" id="useMisc"></label>
+<label class="row"><span>Group other tabs by topic<small>Groups named with ✨ collect tabs from different sites with similar titles.</small></span><input type="checkbox" id="cluster"></label>
 
 <h2>Clean-up</h2>
-<label class="row"><span>Close duplicate tabs<small>Keeps the active tab, else a loaded one. Off by default.</small></span><input type="checkbox" id="closeDuplicates"></label>
-<label class="row sub" data-needs="closeDuplicates"><span>Treat page#section links as the same page</span><input type="checkbox" id="duplicatesIgnoreHash"></label>
+<label class="row"><span>Close duplicate tabs<small>Keeps the tab you're on, or the one already loaded.</small></span><input type="checkbox" id="closeDuplicates"></label>
 
 <h2>Ignored sites</h2>
-<small style="color:var(--muted)">One per line. Their tabs are left untouched.</small>
+<small class="muted">One per line. Tabs from these sites are never moved, grouped or closed, including their subdomains.</small>
 <textarea id="ignored" placeholder="mail.google.com&#10;youtube.com"></textarea>
+
+<details>
+<summary>Advanced</summary>
+<label class="row" id="nanoToggle"><span>Name topics with Chrome's AI<small>Groups named with 🤖. Runs on your computer; nothing is sent anywhere.</small></span><input type="checkbox" id="nano"></label>
+<div class="row sub" id="nanoRow" hidden><span><small id="nanoMsg">Checking...</small><small id="nanoHelp">One-time model download; needs about 22 GB free disk. Names up to 60 tabs.</small></span><button type="button" id="nanoPrep">Prepare model</button></div>
+<label class="row"><span>Same colour for a site every time</span><input type="checkbox" id="colorize"></label>
+<label class="row" data-needs="useMisc"><span>Name of the other-tabs group</span><input id="miscName" maxlength="30"></label>
+<label class="row" data-needs="cluster"><span>How alike topic tabs must be</span><select id="clusterThreshold"><option value="0.15">Loose</option><option value="0.25">Balanced</option><option value="0.4">Strict</option></select></label>
+<label class="row" data-needs="closeDuplicates"><span>Ignore the part after # in links<small>When finding duplicate tabs.</small></span><input type="checkbox" id="duplicatesIgnoreHash"></label>
+</details>
 
 <footer>
   <p>Shortcut: Alt+Shift+G by default. <button type="button" id="shortcuts">Change shortcut</button></p>
