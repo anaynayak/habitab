@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitab - Merge Windows & Group Tabs in Chrome</title>
+<meta name="description" content="Every tab in its habitat. One click merges all your Chrome windows into one and groups tabs by site. Private: nothing leaves your computer.">
+<meta property="og:title" content="Habitab - Merge Windows & Group Tabs">
+<meta property="og:description" content="Every tab in its habitat. One click merges all your Chrome windows and groups tabs by site.">
+<meta property="og:image" content="https://anaynayak.github.io/habitab/store/promo-440x280.png">
+<meta property="og:url" content="https://anaynayak.github.io/habitab/">
+<link rel="icon" href="icons/48.png">
+<style>
+  :root { --fg: #202124; --muted: #5f6368; --bg: #fff; --card: #f1f3f4; --blue: #1a73e8; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8eaed; --muted: #9aa0a6; --bg: #121212; --card: #1f1f1f; --blue: #8ab4f8; } }
+  body { margin: 0; font: 17px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { width: 48px; height: 48px; }
+  header span { font-size: 22px; font-weight: 700; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 40px 0 12px; letter-spacing: -1px; }
+  h2 { font-size: 22px; margin: 48px 0 12px; }
+  .lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+  .cta { display: inline-block; background: #1a73e8; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  .cta + a { margin-left: 16px; }
+  a { color: var(--blue); }
+  .shot { display: block; width: 100%; margin-top: 40px; border-radius: 12px; }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .grid div { background: var(--card); border-radius: 10px; padding: 14px 16px; }
+  .grid b { display: block; margin-bottom: 4px; }
+  .grid p { margin: 0; color: var(--muted); font-size: 15px; }
+  dt { font-weight: 600; margin-top: 14px; } dd { margin: 4px 0 0; color: var(--muted); }
+  kbd { font: 14px ui-monospace, monospace; background: var(--card); border-radius: 4px; padding: 1px 6px; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); }
+</style>
+<main>
+  <header><img src="icons/128.png" alt=""><span>Habitab</span></header>
+
+  <h1>Every tab in its habitat.</h1>
+  <p class="lead">One click merges all your Chrome windows into one and puts every tab in a named, coloured tab group by site. No popup, no setup, no account.</p>
+  <!-- Point at the listing once it is live: https://chromewebstore.google.com/detail/habitab/<extension id> -->
+  <a class="cta" href="https://chromewebstore.google.com/search/habitab">Add to Chrome - free</a><a href="https://github.com/anaynayak/habitab">Source on GitHub</a>
+
+  <!-- Swap for store screenshot 1 (a messy multi-window before/after, 1280x800) once it exists. -->
+  <img class="shot" src="store/promo-440x280.png" alt="Habitab: every tab in its habitat">
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Click the Habitab icon, or press <kbd>Alt+Shift+G</kbd> (<kbd>Option+Shift+G</kbd> on Mac).</li>
+    <li>Every window merges into the one you are in.</li>
+    <li>Tabs are grouped by site and sorted. Sites with a single tab go into one Misc group. Groups collapse, except the one you were in.</li>
+  </ol>
+
+  <h2>Optional extras</h2>
+  <div class="grid">
+    <div><b>Subdomains together</b><p>mail.google.com and docs.google.com become one google.com group.</p></div>
+    <div><b>✨ Topic groups</b><p>Leftover tabs from different sites that share title and URL words are grouped together.</p></div>
+    <div><b>🤖 AI topic labels (on-device)</b><p>Chrome's built-in AI (Gemini Nano) labels leftover tabs by topic. Runs on your device.</p></div>
+    <div><b>Clean-up</b><p>Close duplicate tabs, and collapse the other groups when you open one.</p></div>
+  </div>
+
+  <h2>Private by design</h2>
+  <p>No servers, no analytics, no accounts, no remote code. Tab URLs and titles are used only to group your tabs, on your computer. <a href="PRIVACY.html">Privacy policy</a>.</p>
+
+  <h2>FAQ</h2>
+  <dl>
+    <dt>How do I undo it?</dt>
+    <dd>Right-click the toolbar icon -> "Ungroup all tabs in this window".</dd>
+    <dt>Can I change the shortcut?</dt>
+    <dd>Yes: Options -> "Change shortcut", or chrome://extensions/shortcuts.</dd>
+    <dt>Why can't I turn on AI topic labels?</dt>
+    <dd>They need a device that supports Chrome's built-in AI and a one-time model download (about 22 GB free disk needed). Everything else works without it.</dd>
+    <dt>What about pinned and incognito tabs?</dt>
+    <dd>Pinned tabs stay where they are. Incognito and normal windows are never mixed.</dd>
+  </dl>
+
+  <footer>Habitab is open source (MIT). <a href="https://github.com/anaynayak/habitab/issues">Report an issue</a> - <a href="PRIVACY.html">Privacy</a></footer>
+</main>
+</html>

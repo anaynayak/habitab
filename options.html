@@ -4,7 +4,7 @@
 <style>
   :root { color-scheme: light dark; --accent: #1a73e8; --line: #8884; --muted: #888; }
   body { font: 14px/1.4 system-ui, sans-serif; width: 420px; margin: 0; padding: 16px 20px 12px; }
-  h1 { font-size: 18px; margin: 0; }
+  h1 { font-size: 18px; margin: 0; display: flex; align-items: center; gap: 8px; }
   .tag { color: var(--muted); margin: 0 0 8px; }
   .how { margin: 0 0 4px; }
   [hidden] { display: none !important; }
@@ -35,7 +35,7 @@
   #status { position: fixed; right: 16px; top: 14px; font-size: 12px; color: #188038; opacity: 0; transition: opacity .2s; }
   #status.on { opacity: 1; }
 </style>
-<h1>Habitab</h1>
+<h1><img src="icons/48.png" alt="" width="24" height="24">Habitab</h1>
 <p class="tag">Every tab in its habitat.</p>
 <span id="status">Saved</span>
 <p class="how">Click the toolbar icon or press Alt+Shift+G (Option+Shift+G on Mac): all windows merge into one and tabs are grouped by site.</p>
