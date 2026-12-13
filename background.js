@@ -1,6 +1,6 @@
 importScripts('settings.js', 'cluster.js');
 
-const LOG = '[tab-grouper]';
+const LOG = '[habitab]';
 const COLORS = ['blue', 'cyan', 'green', 'yellow', 'orange', 'red', 'pink', 'purple', 'grey'];
 
 const SLD = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac']);

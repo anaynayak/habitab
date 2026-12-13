@@ -1,6 +1,6 @@
-# Tab Grouper privacy policy
+# Habitab privacy policy
 
-Tab Grouper does not collect, store off-device, transmit or sell any data. It has no servers,
+Habitab does not collect, store off-device, transmit or sell any data. It has no servers,
 analytics or remote code.
 
 1. Tab URLs and titles are read locally, only when you click the toolbar button or press the
@@ -10,4 +10,4 @@ analytics or remote code.
 3. Your options (including any ignored domains you type) are saved with Chrome's `storage.sync`,
    so Chrome may sync them across your own signed-in devices.
 
-Contact: open an issue at https://github.com/anaynayak/tab-grouper/issues
+Contact: open an issue at https://github.com/anaynayak/habitab/issues

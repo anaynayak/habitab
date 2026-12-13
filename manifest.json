@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Tab Grouper",
-  "version": "1.1",
-  "description": "One click: merge all windows into this one and group tabs by domain.",
+  "name": "Habitab - Auto Group Tabs & Organize Tabs with AI Tab Groups",
+  "short_name": "Habitab",
+  "version": "1.2",
+  "description": "Merge all windows and auto group tabs into tab groups by domain or topic. Optional on-device Gemini Nano AI. Alt+Shift+G.",
   "permissions": [
     "tabs",
     "tabGroups",

@@ -19,11 +19,11 @@ jobs:
         run: |
           mkdir dist
           cp -R manifest.json settings.js background.js cluster.js options.js options.html nano.js offscreen.html icons dist/
-          (cd dist && zip -qr ../tab-grouper.zip .)
+          (cd dist && zip -qr ../habitab.zip .)
       # Files go in unzipped: the downloaded artifact is itself the extension zip, with manifest.json at its root.
       - uses: actions/upload-artifact@v4
         with:
-          name: tab-grouper-${{ github.sha }}
+          name: habitab-${{ github.sha }}
           path: dist/
           if-no-files-found: error
       # One rolling pre-release, replaced on each push to main, so the download link never changes.
@@ -33,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --cleanup-tag --yes || true
-          gh release create latest tab-grouper.zip --prerelease --target "$GITHUB_SHA" \
+          gh release create latest habitab.zip --prerelease --target "$GITHUB_SHA" \
             --title "Latest build (${GITHUB_SHA::7})" \
             --notes "Built from $GITHUB_SHA. Unzip and Load unpacked, or upload the zip to the Chrome Web Store."
 
@@ -47,7 +47,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" tab-grouper.zip --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" habitab.zip --title "$GITHUB_REF_NAME" --generate-notes
       # Updates an existing store item only: the first upload is done by hand in the dashboard.
       - name: Upload and submit to Chrome Web Store
         if: startsWith(github.ref, 'refs/tags/v') && vars.CWS_EXTENSION_ID != ''
@@ -61,7 +61,7 @@ jobs:
           token=$(curl -sf https://oauth2.googleapis.com/token -d client_id="$CLIENT_ID" -d client_secret="$CLIENT_SECRET" \
             -d refresh_token="$REFRESH_TOKEN" -d grant_type=refresh_token | jq -r .access_token)
           auth="Authorization: Bearer $token"
-          state=$(curl -sf -H "$auth" -X POST -T tab-grouper.zip "$UPLOAD:upload" | tee /dev/stderr | jq -r .uploadState)
+          state=$(curl -sf -H "$auth" -X POST -T habitab.zip "$UPLOAD:upload" | tee /dev/stderr | jq -r .uploadState)
           for _ in $(seq 30); do
             [ "$state" = IN_PROGRESS ] || break
             sleep 10
