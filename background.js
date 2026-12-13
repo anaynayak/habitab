@@ -153,7 +153,8 @@ chrome.action.onClicked.addListener(async (tab) => {
   finally { busy = false; }
 });
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install') chrome.runtime.openOptionsPage();
   chrome.contextMenus.create({ id: 'ungroup', title: 'Ungroup all tabs in this window', contexts: ['action'] });
 });
 
