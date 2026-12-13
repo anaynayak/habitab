@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- 1280x800 store screenshot frame: frame.html?img=<path>&title=<caption>&sub=<subline>&side=1 -->
+<style>
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; background: linear-gradient(135deg, #1a73e8, #6a3de8);
+         display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 36px 48px 0; }
+  h1 { font-size: 40px; margin: 0; letter-spacing: -0.5px; }
+  p { font-size: 20px; margin: 8px 0 24px; opacity: .9; }
+  img { max-width: 1120px; max-height: 620px; border-radius: 12px 12px 0 0; box-shadow: 0 10px 40px #0006; }
+  body.side { flex-direction: row; justify-content: center; gap: 56px; padding: 0 64px; }
+  body.side .txt { width: 420px; }
+  body.side img { max-height: 760px; border-radius: 12px; align-self: center; }
+</style>
+<div class="txt"><h1 id="t"></h1><p id="s"></p></div>
+<img id="i" alt="">
+<script>
+  const q = new URLSearchParams(location.search);
+  t.textContent = q.get('title'); s.textContent = q.get('sub'); i.src = q.get('img');
+  if (q.get('side')) document.body.className = 'side';
+</script>
