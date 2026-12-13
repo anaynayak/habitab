@@ -166,7 +166,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 });
 
 chrome.tabs.onActivated.addListener(async ({ tabId, windowId }) => {
-  if (!(await getSettings()).accordion) return;
+  const s = await getSettings();
+  if (!s.collapse || !s.accordion) return; // sub-option of collapse: off when its parent is off
   const { groupId } = await chrome.tabs.get(tabId);
   if (groupId === chrome.tabGroups.TAB_GROUP_ID_NONE) return;
   for (const g of await chrome.tabGroups.query({ windowId, collapsed: false })) {
